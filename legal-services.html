@@ -44,9 +44,6 @@
     nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 56px;height:76px;display:flex;align-items:center;justify-content:space-between;transition:background 0.5s,border-color 0.5s;border-bottom:1px solid transparent;}
     nav.scrolled{background:rgba(13,10,6,0.96);backdrop-filter:blur(16px);border-bottom-color:rgba(251,169,44,0.12);}
     .nav-logo img{height:40px;width:auto;display:block;background:transparent;}
-    .nav-logo .logo-on-dark{display:none;}
-    nav.scrolled .nav-logo .logo-on-light{display:none;}
-    nav.scrolled .nav-logo .logo-on-dark{display:block;}
     .nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
     .nav-links a{font-size:13px;font-weight:400;letter-spacing:0.06em;color:rgba(26,20,16,0.5);text-decoration:none;transition:color 0.2s;position:relative;}
     .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease;}
@@ -99,9 +96,9 @@
     .l-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,6.5vw,96px);line-height:0.88;letter-spacing:0.02em;color:#1A1410;}
     .l-h .ww{display:inline-block;overflow:hidden;vertical-align:bottom;}
     .l-h .wd{display:inline-block;transform:translateY(110%);}
-    .l-h-serif{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,2.2vw,30px);color:#1A1410;margin:16px 0 0;font-weight:400;line-height:1.15;letter-spacing:-0.01em;opacity:0;}
+    .l-h-serif{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,2.2vw,30px);color:#1A1410;margin:16px 0 0;font-weight:400;line-height:1.15;letter-spacing:-0.01em;}
     /* bottom strip */
-    .l-hero-bottom{margin-top:44px;opacity:0;display:flex;flex-direction:column;gap:32px;}
+    .l-hero-bottom{margin-top:44px;display:flex;flex-direction:column;gap:32px;}
     .l-sub{font-size:16px;font-weight:300;line-height:1.85;color:rgba(26,20,16,0.55);max-width:500px;}
     .l-cta-row{display:flex;gap:16px;align-items:center;}
     .l-cred-n{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;color:var(--amber);line-height:1;}
@@ -421,7 +418,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="cursor" id="cursor"><div class="cursor-ring" id="cursorRing"></div><div class="cursor-dot" id="cursorDot"></div></div>
   <div class="progress-bar" id="progressBar"></div>
-  <nav id="nav">    <a href="./index.html" class="nav-logo"><img class="logo-on-light" src="./Ismile-logo-yellow.png" alt="ISMILE CDS" width="1080" height="682" decoding="async"/><img class="logo-on-dark" src="./logo-white-new.png" alt="ISMILE CDS" width="713" height="395" decoding="async"/></a>
+  <nav id="nav">    <a href="./index.html" class="nav-logo"><img class="logo-on-light" src="./Ismile-logo-yellow.png" alt="ISMILE CDS" width="1080" height="682" decoding="async"/></a>
   <ul class="nav-links" id="navLinks">
       <li><a href="./index.html">Home</a></li>
             <li class="nav-item has-dropdown">
@@ -880,8 +877,8 @@
     gsap.set(['#lSerif','#lBottom'],{opacity:1});
   }else{
     gsap.to('.l-h .wd',{y:'0%',duration:1.1,ease:'power4.out',stagger:0.07,delay:0.4});
-    gsap.to('#lSerif',{opacity:1,duration:0.9,ease:'power3.out',delay:1.1});
-    gsap.to('#lBottom',{opacity:1,duration:0.9,ease:'power3.out',delay:0.9});
+    gsap.fromTo('#lSerif',{opacity:0},{opacity:1,duration:0.9,ease:'power3.out',delay:1.1});
+    gsap.fromTo('#lBottom',{opacity:0},{opacity:1,duration:0.9,ease:'power3.out',delay:0.9});
   }
   </script>
 <script>
