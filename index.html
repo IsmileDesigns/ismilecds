@@ -251,23 +251,7 @@
       border: 0 !important;
     }
 
-    .skip-link {
-      position: fixed;
-      left: 18px;
-      top: 18px;
-      z-index: 100;
-      padding: 11px 16px;
-      color: var(--ink);
-      background: var(--amber);
-      font-weight: 700;
-      text-decoration: none;
-      transform: translateY(-180%);
-      transition: transform 180ms ease;
-    }
-
-    .skip-link:focus { transform: translateY(0); }
-
-    .hero {
+.hero {
       position: relative;
       display: grid;
       grid-template-columns: minmax(430px, 40.5%) minmax(0, 1fr);
@@ -1229,10 +1213,9 @@
       left: clamp(18px, 3vw, 46px);
       z-index: 11;
       width: 82px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-10px);
-      transition: opacity 220ms ease, transform 220ms ease;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
     }
 
     .floating-logo.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
@@ -1806,8 +1789,6 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#hero-title">Skip to main content</a>
-
   <main>
   <div class="hero">
     <section class="hero-copy" aria-labelledby="hero-title">
@@ -2176,11 +2157,7 @@
     });
 
     const floatingLogo = document.querySelector(".floating-logo");
-    const updateFloatingHeader = () => {
-      floatingLogo.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.72);
-    };
-    updateFloatingHeader();
-    window.addEventListener("scroll", updateFloatingHeader, { passive: true });
+    floatingLogo.classList.add("is-visible");
 
     const serviceRows = [...document.querySelectorAll(".service-row")];
     let activeServiceRow = serviceRows.find((row) => row.classList.contains("is-active"));
