@@ -1216,6 +1216,15 @@
       opacity: 1;
       pointer-events: auto;
       transform: translateY(0);
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    @media (min-width: 641px) {
+      .floating-logo:not(.is-visible) {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+      }
     }
 
     .floating-logo.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
@@ -2157,7 +2166,14 @@
     });
 
     const floatingLogo = document.querySelector(".floating-logo");
-    floatingLogo.classList.add("is-visible");
+    const desktopHeaderQuery = window.matchMedia("(min-width: 641px)");
+    const updateFloatingHeader = () => {
+      const hasScrolledPastHeroIntro = window.scrollY > window.innerHeight * 0.72;
+      floatingLogo.classList.toggle("is-visible", !desktopHeaderQuery.matches || hasScrolledPastHeroIntro);
+    };
+    updateFloatingHeader();
+    window.addEventListener("scroll", updateFloatingHeader, { passive: true });
+    desktopHeaderQuery.addEventListener("change", updateFloatingHeader);
 
     const serviceRows = [...document.querySelectorAll(".service-row")];
     let activeServiceRow = serviceRows.find((row) => row.classList.contains("is-active"));
