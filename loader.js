@@ -6,6 +6,7 @@
   var AMBER = "#FBA92C";
   var PANEL_COUNT = 5;
   var PANEL_STAGGER = 35;
+  var INTERNAL_TRANSITION_KEY = "ismileInternalTransition";
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var isNavigating = false;
   var loaderScript = document.currentScript;
@@ -71,8 +72,19 @@
   }
 
   function revealPage() {
-    var root = buildTransition("covered");
     var pageHide = document.getElementById("ismile-transition-hide");
+    var arrivedFromInternalLink = false;
+    try {
+      arrivedFromInternalLink = sessionStorage.getItem(INTERNAL_TRANSITION_KEY) === "1";
+      sessionStorage.removeItem(INTERNAL_TRANSITION_KEY);
+    } catch (error) {}
+
+    if (arrivedFromInternalLink) {
+      if (pageHide) pageHide.remove();
+      return;
+    }
+
+    var root = buildTransition("covered");
     var logo = root.querySelector("#ismile-transition-logo");
     var hasDismissed = false;
 
@@ -110,6 +122,7 @@
   function transitionTo(url) {
     if (isNavigating) return;
     isNavigating = true;
+    try { sessionStorage.setItem(INTERNAL_TRANSITION_KEY, "1"); } catch (error) {}
     var root = buildTransition("enter");
     var panels = root.querySelectorAll(".ismile-transition-panel");
 

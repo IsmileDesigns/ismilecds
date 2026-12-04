@@ -28,7 +28,7 @@
 
     visual.className = "theme-menu-visual";
     visual.setAttribute("aria-hidden", "true");
-    visual.innerHTML = '<img src="./menutype.jpg" alt="" width="2752" height="1536" />';
+    visual.innerHTML = '<img src="./menutype.webp" alt="" width="1920" height="1072" loading="lazy" decoding="async" />';
 
     content.className = "theme-menu-content";
     primary.className = "theme-menu-primary";
