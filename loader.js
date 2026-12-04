@@ -5,8 +5,13 @@
 
   var AMBER = "#FBA92C";
   var PANEL_COUNT = 5;
+  var PANEL_STAGGER = 35;
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var isNavigating = false;
+  var loaderScript = document.currentScript;
+  var logoUrl = new URL("logo-white-new.png", loaderScript && loaderScript.src ? loaderScript.src : document.baseURI).href;
+  var preloadedLogo = new Image();
+  preloadedLogo.src = logoUrl;
 
   var css = document.createElement("style");
   css.textContent = [
@@ -14,13 +19,13 @@
     "grid-template-columns:repeat(" + PANEL_COUNT + ",1fr);overflow:hidden;pointer-events:all;}",
     ".ismile-transition-panel{position:relative;width:100%;height:105%;background:" + AMBER + ";",
     "transform:translate3d(0,0,0);will-change:transform;",
-    "transition:transform .62s cubic-bezier(.76,0,.24,1);}",
+    "transition:transform .42s cubic-bezier(.76,0,.24,1);}",
     "#ismile-transition.is-entering .ismile-transition-panel{transform:translate3d(0,105%,0);}",
     "#ismile-transition.is-leaving .ismile-transition-panel{transform:translate3d(0,-105%,0);}",
     "#ismile-transition-logo{position:absolute;z-index:2;left:50%;top:50%;",
     "width:clamp(180px,22vw,360px);height:auto;transform:translate(-50%,-50%) scale(.94);",
     "filter:brightness(0);opacity:0;will-change:transform,opacity;",
-    "transition:opacity .24s ease,transform .52s cubic-bezier(.2,.75,.25,1);}",
+    "transition:opacity .16s ease,transform .32s cubic-bezier(.2,.75,.25,1);}",
     "#ismile-transition.logo-visible #ismile-transition-logo{opacity:1;transform:translate(-50%,-50%) scale(1);}",
     "#ismile-transition.logo-exiting #ismile-transition-logo{opacity:0;transform:translate(-50%,-54%) scale(.97);}",
     "#ismile-transition::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.08;",
@@ -48,16 +53,18 @@
     for (var i = 0; i < PANEL_COUNT; i += 1) {
       var panel = document.createElement("div");
       panel.className = "ismile-transition-panel";
-      panel.style.transitionDelay = (i * 70) + "ms";
+      panel.style.transitionDelay = (i * PANEL_STAGGER) + "ms";
       root.appendChild(panel);
     }
 
     var logo = document.createElement("img");
     logo.id = "ismile-transition-logo";
-    logo.src = "./logo-white-new.png";
+    logo.src = logoUrl;
     logo.alt = "";
     logo.width = 713;
     logo.height = 395;
+    logo.decoding = "async";
+    logo.fetchPriority = "high";
     root.appendChild(logo);
     document.body.appendChild(root);
     return root;
@@ -66,20 +73,38 @@
   function revealPage() {
     var root = buildTransition("covered");
     var pageHide = document.getElementById("ismile-transition-hide");
+    var logo = root.querySelector("#ismile-transition-logo");
+    var hasDismissed = false;
 
     window.requestAnimationFrame(function () {
       root.classList.add("logo-visible");
     });
 
-    window.setTimeout(function () {
+    function dismiss() {
+      if (hasDismissed) return;
+      hasDismissed = true;
       if (pageHide) pageHide.remove();
       root.classList.add("logo-exiting");
       root.classList.add("is-leaving");
-    }, reducedMotion ? 40 : 500);
 
-    window.setTimeout(function () {
-      root.remove();
-    }, reducedMotion ? 80 : 1380);
+      window.setTimeout(function () {
+        root.remove();
+      }, reducedMotion ? 40 : 680);
+    }
+
+    if (reducedMotion) {
+      window.setTimeout(dismiss, 30);
+    } else if (logo.complete && logo.naturalWidth) {
+      window.setTimeout(dismiss, 260);
+    } else {
+      logo.addEventListener("load", function () {
+        window.setTimeout(dismiss, 220);
+      }, { once: true });
+      logo.addEventListener("error", function () {
+        window.setTimeout(dismiss, 80);
+      }, { once: true });
+      window.setTimeout(dismiss, 550);
+    }
   }
 
   function transitionTo(url) {
@@ -89,7 +114,7 @@
     var panels = root.querySelectorAll(".ismile-transition-panel");
 
     panels.forEach(function (panel, index) {
-      panel.style.transitionDelay = ((PANEL_COUNT - index - 1) * 70) + "ms";
+      panel.style.transitionDelay = ((PANEL_COUNT - index - 1) * PANEL_STAGGER) + "ms";
     });
 
     window.requestAnimationFrame(function () {
@@ -100,11 +125,11 @@
 
     window.setTimeout(function () {
       root.classList.add("logo-visible");
-    }, reducedMotion ? 10 : 280);
+    }, reducedMotion ? 10 : 160);
 
     window.setTimeout(function () {
       window.location.href = url;
-    }, reducedMotion ? 40 : 700);
+    }, reducedMotion ? 40 : 580);
   }
 
   function eligibleLink(event, anchor) {
