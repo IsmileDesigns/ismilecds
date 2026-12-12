@@ -11,7 +11,7 @@ image: "./blog-images/small-business-owner-reviewing-brand-guidelines.jpg"
 featured: false
 lead: "If you've priced out branding with a US agency lately, you already know the number felt high. There's a reason for that, and there's a smarter option most American entrepreneurs don't know exists."
 cta_title: "Want agency-quality branding without the US agency price tag?"
-cta_text: "Book a free call with ISMILE CDS Creative. We work remotely with clients across the US and Canada, and we'll tell you exactly what your business needs before you spend a dollar."
+cta_text: "Book a free call with ISMILE CDS. We work remotely with clients across the US and Canada, and we'll tell you exactly what your business needs before you spend a dollar."
 cta_link: "https://calendar.app.google/oDUSa3P32YjHErMW8"
 cta_button: "Book a Free Call"
 ---
@@ -24,7 +24,7 @@ This post is that second quote. What US agencies actually charge, what Canadian 
 
 ## The Price Gap Is Real, and Here's Why
 
-Start with the plain fact: a US branding agency and a Canadian branding agency doing comparable work do not land on the same invoice. A full brand identity from a mid-size US studio in a market like New York, Los Angeles, or Austin regularly runs $15,000 to $30,000 USD. The same scope of work from a Canadian studio in Toronto, Vancouver, or Halifax runs $5,000 to $15,000 CAD. Even before the currency conversion, that's a meaningfully smaller number.
+Start with the plain fact: a US branding agency and a Canadian branding agency doing comparable work do not land on the same invoice. A full brand identity from a US studio runs $8,000 to $25,000 USD. The same scope of work from a Canadian studio runs $5,000 to $15,000 CAD. Even before the currency conversion, that's a meaningfully smaller number.
 
 The reason isn't that Canadian designers are less skilled or less experienced. It's overhead, and overhead is not evenly distributed across the continent. Commercial rent in Manhattan or San Francisco is not the same expense as commercial rent in Toronto, let alone smaller Canadian cities. Health insurance for a five-person US studio is a five- or six-figure annual cost that doesn't exist the same way for a Canadian studio, where healthcare isn't tied to employer payroll. Liability insurance, payroll taxes, and average salary expectations for creative talent are all higher in most major US markets than in comparable Canadian ones. None of that is billed to you directly, but it's baked into every invoice a US agency sends, because it has to be. The agency isn't gouging you. It's passing along a cost structure that's simply heavier in the US.
 
@@ -36,7 +36,7 @@ Here's where it gets genuinely good for an American buyer. As of 2026, the Canad
 
 Walk through the math on an actual project. Say a Canadian studio quotes you $8,000 CAD for a full brand identity, a normal price for that tier in the Canadian market. Convert that at 0.72 to 0.75 and you're paying somewhere between $5,760 and $6,000 USD for the exact same deliverables. That's not a rough estimate, that's the actual math your bank does when the invoice clears. An American client isn't just getting a lower list price from a Canadian agency. They're getting a lower list price that then gets discounted again by the exchange rate on the way through.
 
-Stack that against the US agency quote from the previous section, $15,000 to $30,000 USD for comparable scope, and the total gap isn't 20 or 30%. It's frequently 60 to 70%. That's the difference between a project that requires financing and a project you can pay out of this quarter's revenue without touching a line of credit.
+Stack that against the US range in this guide, $8,000 to $25,000 USD for comparable scope. Using the midpoint of each range, the Canadian option after conversion is about 55% less. The exact difference depends on the quote and exchange rate, but it can still be large enough to change how a business funds the project.
 
 
 ## Quality Is Not the Tradeoff
@@ -77,7 +77,7 @@ Same tiers, US market pricing, so the comparison is direct.
 
 ### Logo Only
 
-US freelance pricing for a standalone logo runs $500 to $3,000 USD, roughly double the Canadian equivalent tier for comparable scope.
+US freelance pricing for a standalone logo runs $500 to $3,000 USD, about three times the Canadian equivalent at the midpoint of each range.
 
 ### Logo Plus Brand Kit
 
@@ -103,7 +103,7 @@ The process itself doesn't change much from what you'd expect working with any r
 
 Contracts work the same as any cross-border service agreement. A Canadian studio issues a standard service contract, usually specifying deliverables, timeline, and payment terms in either CAD or USD depending on what's agreed upfront. Governing law is typically the studio's home province, which sounds intimidating until you realize disputes at this project size almost never escalate to a point where that matters. Payment happens through the same tools you're already using: Stripe, wire transfer, or PayPal, all of which handle the currency conversion automatically at the rate in effect that day. Most Canadian studios working with US clients will invoice in USD directly so you never have to think about the conversion at all.
 
-One detail worth knowing: Canadian businesses generally don't charge GST or HST to non-resident clients for services consumed outside Canada, since exported services are typically zero-rated for Canadian sales tax purposes. That means the CAD price you're quoted is usually the full price, not a price plus tax that gets added later.
+One detail worth checking before signing: the CRA says some services supplied to non-residents can be [zero-rated for GST/HST](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/4-5-3/exports-services-intangible-personal-property.html), but conditions and exclusions apply. Ask the studio how tax will appear on its invoice and confirm the treatment with an accountant for your specific transaction.
 
 Time zones are less of an obstacle than people assume. Toronto runs on Eastern time, which overlaps directly with the entire US Eastern seaboard and has a workable overlap with Central time as well. Even Pacific time clients typically find a few hours of morning overlap, which is enough for a weekly call and async communication for everything else. Most of the actual work, design rounds, copy, revisions, happens asynchronously regardless of which time zone the studio operates in, so the time difference matters far less than it would for a job requiring constant real-time coordination.
 
@@ -140,6 +140,6 @@ Mostly, there isn't one. The two real considerations are time zone overlap for r
 
 ## Where to Start
 
-If you've been quoted $15,000 to $30,000 USD for a brand identity and the number stopped you from moving forward, that number isn't the only option available to you. It's just the US market price. At ISMILE CDS, we're a Toronto-based studio with North American reach, and we work remotely with clients across Canada and the United States every week. Same process, same quality standards, and a price built on Canadian overhead instead of Manhattan overhead.
+If you've been quoted $8,000 to $25,000 USD for a brand identity and the number stopped you from moving forward, that number isn't the only option available to you. It's a US market range. At ISMILE CDS, we're a Toronto-based studio with North American reach, and we work remotely with clients across Canada and the United States every week. Same process, same quality standards, and a price built on Canadian overhead instead of Manhattan overhead.
 
 [Book a free call](https://calendar.app.google/oDUSa3P32YjHErMW8) and we'll walk through what your brand actually needs before you spend a dollar, in whichever currency you're spending it in.
